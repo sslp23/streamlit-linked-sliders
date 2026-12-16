@@ -16,13 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
           cache-dependency-path: streamlit_linked_sliders/frontend/package-lock.json
       - run: npm --prefix streamlit_linked_sliders/frontend ci
       - run: npm --prefix streamlit_linked_sliders/frontend run build
-      - uses: astral-sh/setup-uv@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
       - run: uv build

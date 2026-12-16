@@ -1,0 +1,228 @@
+:root {
+  --sls-primary: #ff4b4b;
+  --sls-bg: transparent;
+  --sls-secondary-bg: #f0f2f6;
+  --sls-text: #31333f;
+  --sls-font: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --sls-muted: rgba(49, 51, 63, 0.55);
+  --sls-track-bg: rgba(49, 51, 63, 0.18);
+  --sls-border: rgba(49, 51, 63, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--sls-text);
+  font-family: var(--sls-font);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sls-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 2px 6px 2px;
+  width: 100%;
+}
+
+.sls-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sls-row.is-disabled {
+  opacity: 0.55;
+}
+
+.sls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.sls-label-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sls-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--sls-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sls-value {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sls-text);
+  flex-shrink: 0;
+}
+
+.sls-row.is-locked .sls-value {
+  color: var(--sls-muted);
+}
+
+.sls-lock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sls-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.sls-lock-btn:hover:not(:disabled) {
+  background: var(--sls-secondary-bg);
+  color: var(--sls-text);
+}
+
+.sls-lock-btn[aria-pressed="true"] {
+  color: var(--sls-primary);
+  background: var(--sls-secondary-bg);
+  border-color: var(--sls-border);
+}
+
+.sls-lock-btn:focus-visible {
+  outline: 2px solid var(--sls-primary);
+  outline-offset: 1px;
+}
+
+.sls-lock-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.sls-lock-icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.sls-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.sls-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--sls-fill-color, var(--sls-primary)) 0%,
+    var(--sls-fill-color, var(--sls-primary)) var(--fill-pct, 0%),
+    var(--sls-track-bg) var(--fill-pct, 0%),
+    var(--sls-track-bg) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.sls-row.is-locked .sls-range,
+.sls-row.is-immobilized .sls-range {
+  --sls-fill-color: var(--sls-muted);
+  cursor: not-allowed;
+}
+
+.sls-range:disabled {
+  --sls-fill-color: var(--sls-muted);
+  cursor: not-allowed;
+}
+
+.sls-range:focus-visible {
+  outline: 2px solid var(--sls-primary);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* WebKit thumb */
+.sls-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sls-fill-color, var(--sls-primary));
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 120ms ease;
+}
+
+.sls-range:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.sls-range:active:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 4px rgba(255, 75, 75, 0.2);
+}
+
+.sls-row.is-locked .sls-range::-webkit-slider-thumb,
+.sls-row.is-immobilized .sls-range::-webkit-slider-thumb,
+.sls-range:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Firefox thumb */
+.sls-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sls-fill-color, var(--sls-primary));
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 120ms ease;
+}
+
+.sls-range:hover:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.12);
+}
+
+.sls-row.is-locked .sls-range::-moz-range-thumb,
+.sls-row.is-immobilized .sls-range::-moz-range-thumb,
+.sls-range:disabled::-moz-range-thumb {
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.sls-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}

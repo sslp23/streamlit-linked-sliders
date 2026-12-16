@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "streamlit-linked-sliders"
+version = "0.1.0"
+description = "A Streamlit custom component for linked sliders that always sum to a fixed total, rescaling live while dragging."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = [
+    "streamlit",
+    "streamlit-component",
+    "sliders",
+    "weights",
+    "allocation",
+    "ui",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: User Interfaces",
+]
+dependencies = [
+    "streamlit>=1.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "playwright>=1.45.0",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "streamlit_linked_sliders/__init__.py",
+    "streamlit_linked_sliders/_math.py",
+    "streamlit_linked_sliders/frontend/dist",
+]
+artifacts = [
+    "streamlit_linked_sliders/frontend/dist/**",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/streamlit_linked_sliders",
+    "/tests",
+    "/examples",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+artifacts = [
+    "streamlit_linked_sliders/frontend/dist/**",
+]
+exclude = [
+    "streamlit_linked_sliders/frontend/node_modules",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "e2e: end-to-end browser tests requiring Playwright and Streamlit",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
